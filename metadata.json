@@ -1,0 +1,6 @@
+{
+  "name": "Bibliotica",
+  "description": "Magical academy library management and 2D monster-collecting RPG with houses, evolving pets, sparring, cooperative dungeons, and secret gifting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

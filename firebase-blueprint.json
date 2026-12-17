@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account, profile, immutable UID, role, house assignment, balances, egg progress, and inventory.",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string" },
+        "appUid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "department": { "type": "string" },
+        "collegeId": { "type": "string" },
+        "role": { "type": "string", "enum": ["STUDENT", "STAFF", "LIBRARIAN", "ADMIN"] },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "houseId": { "type": "string" },
+        "housePoints": { "type": "integer" },
+        "goldCoins": { "type": "integer" },
+        "silverCoins": { "type": "integer" },
+        "gems": { "type": "object" },
+        "inventory": { "type": "object" },
+        "activeBorrowCount": { "type": "integer" },
+        "completedBorrowCycles": { "type": "integer" },
+        "consecOnTimeReturns": { "type": "integer" },
+        "fineDueInr": { "type": "integer" },
+        "finePaidInr": { "type": "integer" },
+        "hasInitialEgg": { "type": "boolean" },
+        "eggHatched": { "type": "boolean" },
+        "eggTapCount": { "type": "integer" },
+        "eggTapDays": { "type": "integer" },
+        "lastEggTapDay": { "type": "string" },
+        "eggReadingDays": { "type": "integer" },
+        "lastReadingDay": { "type": "string" },
+        "dailyStreak": { "type": "integer" },
+        "lastDailyClaimDay": { "type": "string" },
+        "sparringWins": { "type": "integer" },
+        "sparringLosses": { "type": "integer" },
+        "sparringRating": { "type": "integer" },
+        "dailySparCount": { "type": "integer" },
+        "lastSparDay": { "type": "string" },
+        "dungeonVictories": { "type": "integer" },
+        "avatarId": { "type": "string" },
+        "avatarFrame": { "type": "string" },
+        "lastBookIssuedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authUid", "appUid", "email", "displayName", "role", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "AcademyProfile": {
+      "title": "AcademyProfile",
+      "description": "Public non-PII academy profile used for leaderboards, sparring, dungeon lobbies, and UID recipient confirmation.",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string" },
+        "appUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "department": { "type": "string" },
+        "role": { "type": "string", "enum": ["STUDENT", "STAFF", "LIBRARIAN", "ADMIN"] },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "houseId": { "type": "string" },
+        "housePoints": { "type": "integer" },
+        "sparringWins": { "type": "integer" },
+        "sparringRating": { "type": "integer" },
+        "dungeonVictories": { "type": "integer" },
+        "activePetName": { "type": "string" },
+        "activeCreatureId": { "type": "integer" },
+        "activePetStage": { "type": "string" },
+        "activePetStars": { "type": "integer" },
+        "activePetPower": { "type": "integer" },
+        "activePetDefence": { "type": "integer" },
+        "avatarFrame": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authUid", "appUid", "displayName", "role", "approvalStatus", "updatedAt"]
+    },
+    "OwnedPet": {
+      "title": "OwnedPet",
+      "description": "A magical companion owned by a user, supporting 3-stage evolution, 1-5 stars, and storage switching.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "creatureId": { "type": "integer" },
+        "speciesName": { "type": "string" },
+        "nickname": { "type": "string" },
+        "category": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"] },
+        "stage": { "type": "string", "enum": ["BABY", "TEEN", "ADULT"] },
+        "stars": { "type": "integer" },
+        "hp": { "type": "integer" },
+        "energy": { "type": "integer" },
+        "power": { "type": "integer" },
+        "defence": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "activeCompanion": { "type": "boolean" },
+        "giftOrigin": { "type": "string" },
+        "namingAllowed": { "type": "boolean" },
+        "abilityName": { "type": "string" },
+        "accessoryId": { "type": "string" },
+        "skinId": { "type": "string" },
+        "lastHpCalcAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "creatureId", "speciesName", "nickname", "rarity", "stage", "stars", "hp", "power", "defence", "xp", "activeCompanion", "createdAt", "updatedAt"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Library book record with location metadata and copy counts.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "isbn": { "type": "string" },
+        "department": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "publicationYear": { "type": "integer" },
+        "language": { "type": "string" },
+        "description": { "type": "string" },
+        "coverColorHex": { "type": "string" },
+        "shelf": { "type": "string" },
+        "rack": { "type": "string" },
+        "floor": { "type": "string" },
+        "totalCopies": { "type": "integer" },
+        "availableCopies": { "type": "integer" },
+        "reservedCopies": { "type": "integer" },
+        "borrowedCopies": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "author", "isbn", "department", "category", "totalCopies", "availableCopies", "createdAt", "updatedAt"]
+    },
+    "BorrowRecord": {
+      "title": "BorrowRecord",
+      "description": "Book borrowing lifecycle record enforcing 5-book active limit, 15-day loan period, and ₹5/day overdue fine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userAppUid": { "type": "string" },
+        "userName": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "copyCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "APPROVED", "ISSUED", "RETURNED", "REJECTED", "EXPIRED"] },
+        "fineAmountInr": { "type": "integer" },
+        "finePaid": { "type": "boolean" },
+        "milestoneCounted": { "type": "boolean" },
+        "requestedAt": { "type": "string", "format": "date-time" },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "dueAt": { "type": "string", "format": "date-time" },
+        "returnedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookId", "bookTitle", "status", "createdAt", "updatedAt"]
+    },
+    "InboxMessage": {
+      "title": "InboxMessage",
+      "description": "Magical envelope message for personal notices, rewards, and God gift reveals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "senderName": { "type": "string" },
+        "messengerAnimal": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "read": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "giftId": { "type": "string" },
+        "giftSummary": { "type": "string" },
+        "giftRarity": { "type": "string" },
+        "giftClaimed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "senderName", "messengerAnimal", "title", "body", "read", "archived", "createdAt"]
+    },
+    "GodGift": {
+      "title": "GodGift",
+      "description": "Protected gift transaction issued exclusively by God to a target user UID.",
+      "type": "object",
+      "properties": {
+        "recipientUserId": { "type": "string" },
+        "recipientAppUid": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "giftType": { "type": "string", "enum": ["PET", "CURRENCY", "GEM", "CONSUMABLE", "TREASURE", "BUNDLE"] },
+        "itemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "rarity": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "petCreatureId": { "type": "integer" },
+        "petStage": { "type": "string" },
+        "petStars": { "type": "integer" },
+        "namingAllowed": { "type": "boolean" },
+        "personalMessage": { "type": "string" },
+        "bundleItems": { "type": "array" },
+        "status": { "type": "string", "enum": ["PENDING", "CLAIMED", "REVOKED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUserId", "recipientAppUid", "giftType", "itemName", "rarity", "quantity", "status", "createdAt", "updatedAt"]
+    },
+    "House": {
+      "title": "House",
+      "description": "Magical academy house metadata and standings.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "motto": { "type": "string" },
+        "description": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "emblem": { "type": "string" },
+        "totalPoints": { "type": "integer" },
+        "weeklyPoints": { "type": "integer" },
+        "monthlyPoints": { "type": "integer" },
+        "memberCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "colorHex", "totalPoints", "memberCount", "updatedAt"]
+    },
+    "StoreItem": {
+      "title": "StoreItem",
+      "description": "Magical store item (consumables, potions, boosters, accessories, frames — never pets).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "rarity": { "type": "string" },
+        "goldCost": { "type": "integer" },
+        "silverCost": { "type": "integer" },
+        "gemType": { "type": "string" },
+        "gemCost": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "effectType": { "type": "string" },
+        "effectValue": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "rarity", "stock", "enabled", "updatedAt"]
+    },
+    "SparringMatch": {
+      "title": "SparringMatch",
+      "description": "Turn-based PvP pet sparring arena match.",
+      "type": "object",
+      "properties": {
+        "challengerUid": { "type": "string" },
+        "challengerName": { "type": "string" },
+        "challengerPetName": { "type": "string" },
+        "challengerCreatureId": { "type": "integer" },
+        "challengerStage": { "type": "string" },
+        "challengerStars": { "type": "integer" },
+        "challengerPower": { "type": "integer" },
+        "challengerDefence": { "type": "integer" },
+        "challengerHp": { "type": "integer" },
+        "challengerMaxHp": { "type": "integer" },
+        "opponentUid": { "type": "string" },
+        "opponentName": { "type": "string" },
+        "opponentPetName": { "type": "string" },
+        "opponentCreatureId": { "type": "integer" },
+        "opponentStage": { "type": "string" },
+        "opponentStars": { "type": "integer" },
+        "opponentPower": { "type": "integer" },
+        "opponentDefence": { "type": "integer" },
+        "opponentHp": { "type": "integer" },
+        "opponentMaxHp": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["INVITED", "ACTIVE", "FINISHED", "REJECTED"] },
+        "turnUid": { "type": "string" },
+        "winnerUid": { "type": "string" },
+        "battleLog": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["challengerUid", "opponentUid", "memberUids", "status", "createdAt", "updatedAt"]
+    },
+    "DungeonRoom": {
+      "title": "DungeonRoom",
+      "description": "Cooperative 2-4 player turn-based dungeon battle room.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string" },
+        "dungeonId": { "type": "string" },
+        "dungeonName": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "monsterName": { "type": "string" },
+        "monsterType": { "type": "string" },
+        "monsterLevel": { "type": "integer" },
+        "monsterHp": { "type": "integer" },
+        "monsterMaxHp": { "type": "integer" },
+        "monsterAttack": { "type": "integer" },
+        "monsterDefence": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "partyMembers": { "type": "array" },
+        "rewardClaimedUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["WAITING", "IN_BATTLE", "VICTORY", "DEFEAT"] },
+        "turnIndex": { "type": "integer" },
+        "battleLog": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUid", "dungeonId", "dungeonName", "difficulty", "monsterName", "monsterHp", "monsterMaxHp", "memberUids", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user profile, balances, and progression."
+    },
+    "/users/{userId}/pets/{petId}": {
+      "schema": { "$ref": "#/entities/OwnedPet" },
+      "description": "User's owned pets (1 starter pet + God gifts)."
+    },
+    "/users/{userId}/inbox/{messageId}": {
+      "schema": { "$ref": "#/entities/InboxMessage" },
+      "description": "User's magical envelope inbox including God gift reveals."
+    },
+    "/academy_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/AcademyProfile" },
+      "description": "Public non-PII profile for leaderboards, sparring, and UID lookup."
+    },
+    "/books/{bookId}": {
+      "schema": { "$ref": "#/entities/Book" },
+      "description": "Library book catalogue."
+    },
+    "/borrow_records/{recordId}": {
+      "schema": { "$ref": "#/entities/BorrowRecord" },
+      "description": "Borrowing requests, issuances, returns, and fines."
+    },
+    "/houses/{houseId}": {
+      "schema": { "$ref": "#/entities/House" },
+      "description": "Academy houses and leaderboard points."
+    },
+    "/store_items/{itemId}": {
+      "schema": { "$ref": "#/entities/StoreItem" },
+      "description": "Magical store supplies (no pets)."
+    },
+    "/sparring_matches/{matchId}": {
+      "schema": { "$ref": "#/entities/SparringMatch" },
+      "description": "Pet sparring arena matches."
+    },
+    "/dungeon_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/DungeonRoom" },
+      "description": "Cooperative dungeon rooms."
+    },
+    "/god_gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/GodGift" },
+      "description": "Protected God-to-user gift transactions."
+    }
+  }
+}

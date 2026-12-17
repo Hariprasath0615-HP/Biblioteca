@@ -1,0 +1,1093 @@
+# BIBLIOTICA — COMPLETE MAGICAL LIBRARY APPLICATION DEVELOPMENT PROMPT
+
+## 1. Project Overview
+
+Build a fully functional college library management application named **Bibliotica**, designed around an original magical academy universe.
+
+Combine a smart library management system with magical houses, evolving pets, currencies, gems, potions, collectibles, pet battles, cooperative dungeons, messaging, and a secret gift system.
+
+**Tagline:** YOUR BOOKS. YOUR HOUSE. YOUR MAGICAL COMPANION.
+
+### Visual Style
+- Magical academy atmosphere with an original fantasy identity.
+- Pastel lavender, powder blue, blush pink, sage green, cream, and muted gold.
+- Beautiful magical illustrations, creature designs, badges, and cards.
+- Fully responsive interface.
+- Light and dark themes.
+- Simple navigation and easy-to-understand interactions.
+- Minimal animations, used only for meaningful interactions.
+- Original artwork and sounds. Do not copy copyrighted characters, logos, or voices.
+
+---
+
+# 2. USER ROLES AND PERMISSIONS
+
+Create the following five roles:
+
+1. Student
+2. Staff
+3. Librarian
+4. Administrator
+5. God — secret superuser role.
+
+The first four roles should be visible in the normal application management system.
+
+## Secret God Role
+
+The God role is a completely hidden, highest-privilege account.
+
+**Critical requirement: Nobody should know that the God role exists.**
+
+- Do not display the God role in the administrator dashboard.
+- Do not display it in librarian, staff, or student dashboards.
+- Do not include it in ordinary user lists, role-selection menus, registration pages, or public documentation.
+- Administrators must not be able to view, assign, remove, or modify the God role.
+- God accounts must not appear as ordinary users in standard administrative reports.
+- Only the authenticated God account can access the God dashboard.
+- The God dashboard must have its own protected navigation and permissions.
+- God must be able to access and modify all application data, users, pets, creatures, rewards, currencies, gems, potions, store items, treasures, dungeons, monsters, houses, assignments, and settings.
+- God can override normal reward, store, pet ownership, and game progression rules when issuing gifts.
+- God can grant any item to any user, including legendary pets and exclusive items unavailable through normal gameplay.
+
+Implement this role using protected server-side authorization, not a simple hidden frontend button. Never rely on hiding a dashboard element as the security mechanism.
+
+Do not expose God-only APIs, account details, permissions, or management interfaces to normal users or administrators. Protect God actions with strong authentication and an audit trail.
+
+---
+
+# 3. UNIQUE USER ID SYSTEM
+
+Every registered user must receive a unique application-generated User ID (UID).
+
+### UID Requirements
+
+- Generate a unique UID automatically during registration.
+- Never allow users to choose their own UID.
+- Make the UID permanent and immutable.
+- Ensure there are no duplicate UIDs.
+- Display the UID in the user's profile.
+- Provide a copy UID button.
+- Allow users to share their UID when necessary.
+- Use the UID as the primary way for God to identify gift recipients.
+- Support searching users by UID in the God dashboard.
+- Validate the UID before sending gifts.
+- Show the recipient's basic profile confirmation before the final gift action.
+
+The UID should be unique across students, staff, librarians, and administrators.
+
+---
+
+# 4. REGISTRATION AND HOUSE ALLOCATION
+
+- Users register with their college details.
+- New registrations remain pending until librarian verification.
+- Librarians approve or reject registrations.
+- After approval, students are randomly assigned to one of four houses.
+- Students cannot independently select or change their house.
+- Distribute students as evenly as possible.
+- Administrators can manage house names, colours, emblems, descriptions, members, and house assignments.
+- Record manual house changes in audit logs.
+
+Default houses:
+- Embercrest
+- Thornvale
+- Aetherwing
+- Goldenshade
+
+---
+
+# 5. DASHBOARDS
+
+Create separate dashboards for:
+
+### Student
+- Profile and UID.
+- House information.
+- Book catalogue and borrowing.
+- Active borrowed books and due dates.
+- Fines and payment history.
+- Messages and announcements.
+- House leaderboard.
+- Pet profile and inventory.
+- Pet growth and star rating.
+- Daily rewards.
+- Coins, gems, potions, and collectibles.
+- Magical store.
+- Pet sparring.
+- Cooperative dungeons.
+- Calendar and assignments.
+- Analytics and notifications.
+
+### Staff
+- Profile and UID.
+- Catalogue.
+- Book requests.
+- Active borrowing and history.
+- Due-date reminders.
+- Fines.
+- Messages and announcements.
+
+### Librarian
+- Book and copy management.
+- Registration verification.
+- Borrowing and returns.
+- Fine management.
+- Student and staff management.
+- Library announcements and messages.
+- Analytics and audit logs.
+
+### Administrator
+- User and role management.
+- House management.
+- Library configuration.
+- Gamification settings.
+- Pet and monster configuration.
+- Store and reward settings.
+- Currency and gem configuration.
+- Dungeon configuration.
+- Reports and analytics.
+- Audit logs.
+
+### God
+A completely separate, hidden dashboard accessible only to the God account.
+
+---
+
+# 6. MESSAGING AND ANNOUNCEMENT SYSTEM
+
+Create a dedicated **Messages** section for all users.
+
+This section must support application updates, librarian announcements, administrator notices, personal messages, reward notifications, and special gifts.
+
+### Message Categories
+
+1. Application Updates
+2. Library Announcements
+3. Librarian Messages
+4. Administrator Announcements
+5. Personal Messages
+6. Reward Notifications
+7. Special Gift Messages
+8. House Announcements
+9. Competition Results
+10. Dungeon and Event Updates
+
+### Application Updates
+
+The application should send messages when:
+- New features are released.
+- Application improvements are introduced.
+- Maintenance is scheduled.
+- New events become available.
+- Store items are added.
+- New pets or monsters are introduced.
+- Important policy or library changes occur.
+
+### Librarian Messages
+
+Librarians can:
+- Send announcements to all students.
+- Send messages to selected students.
+- Send notices to a particular house.
+- Send messages to staff.
+- Send book availability announcements.
+- Send borrowing and return reminders.
+- Send library event information.
+- Send individual messages when necessary.
+
+### Administrator Messages
+
+Administrators can:
+- Publish application-wide announcements.
+- Send messages to selected user groups.
+- Announce competitions and events.
+- Publish weekly assignment details.
+- Announce leaderboard results.
+- Send important system notices.
+
+### Message Centre Features
+
+Each user should have:
+- Inbox.
+- Unread messages count.
+- Message history.
+- Message categories.
+- Sender information.
+- Date and time.
+- Read/unread status.
+- Attachments or images where permitted.
+- Message search.
+- Archive option.
+- Relevant action buttons.
+
+Messages should appear in a clean magical envelope-style interface.
+
+Use magical animal illustrations for notifications:
+- Owl for important announcements.
+- Crow for library updates.
+- Fox for house competitions.
+- Rabbit for rewards.
+- Baby dragon for achievements.
+
+### Gift Messages
+
+When a user receives a gift, create a special message containing:
+- Gift sender displayed as **God**.
+- Gift illustration.
+- Item or pet name.
+- Quantity.
+- Rarity.
+- Gift description.
+- Date and time.
+- Claim or receive button, where applicable.
+
+The recipient should know that the gift came from God, but must not receive access to the hidden God account or dashboard.
+
+Do not reveal God account credentials, UID, private account details, or administrative access.
+
+---
+
+# 7. LIBRARY CATALOGUE AND BORROWING SYSTEM
+
+Students and staff can:
+- Browse and search books.
+- Filter by author, department, category, subject, ISBN, publication year, language, and availability.
+- View book descriptions and covers.
+- View total, available, reserved, and borrowed copies.
+- View shelf, rack, and floor.
+- Add favourites and wishlist items.
+- Submit borrowing requests.
+- View request status and borrowing history.
+
+### Maximum Active Borrowing Limit
+
+**One user can have a maximum of five active borrowed books at a time.**
+
+- Apply this limit to students and staff unless an administrator explicitly configures separate limits.
+- Count all currently issued, unreturned books.
+- Pending requests and expired reservations must not be counted as active borrowing.
+- Once a book is physically returned and confirmed by a librarian, it no longer counts toward the active limit.
+- Prevent a sixth book from being issued.
+- Show a clear message when the user reaches the limit.
+- Display the current count, for example, `3 / 5 active books`.
+- Enforce the limit on the backend, including concurrent requests and simultaneous issuance attempts.
+- Only authorized administrative configuration can change the limit.
+
+### Borrowing Workflow
+
+1. Student requests a book.
+2. Librarian approves or rejects the request.
+3. Approved requests reserve a specific physical copy.
+4. Student receives a magical messenger notification.
+5. Student visits the library.
+6. Librarian confirms physical handover.
+7. The 15-day borrowing period starts only after physical issuance.
+8. Librarian confirms physical return.
+
+Prevent two users from receiving the same physical copy.
+
+### Borrowing Milestone Rewards
+
+Introduce automatic rewards for every three successfully borrowed books.
+
+- After a user completes three successful book borrowing cycles, award a common reward.
+- The next reward is awarded after six completed borrowing cycles.
+- Continue at every multiple of three: 3, 6, 9, 12, and so on.
+- Count completed borrowing cycles, not merely requests or approvals.
+- A borrowing cycle is completed only after the book is physically issued and subsequently returned.
+- Do not count the same borrowing cycle twice.
+- Track progress toward the next reward.
+- Display a progress indicator such as `2 / 3 books completed`.
+- Send a magical animal notification when the reward is earned.
+- Deliver the reward into the user's inventory.
+
+### Common Reward Pool
+
+Administrators can configure common milestone rewards, including:
+- Silver coins.
+- Small amounts of gold coins.
+- Common gems.
+- Normal pet food.
+- Basic healing potions.
+- Energy potions.
+- Common creature tokens.
+- Egg fragments.
+- Basic collectibles.
+
+Rewards should be randomly selected from an administrator-configured common reward pool.
+
+Do not award legendary pets or premium exclusive items through this ordinary milestone reward system.
+
+### Book Availability Reminders
+
+- Add a Notify Me When Available option.
+- Maintain a fair waiting queue.
+- Notify the next eligible student when a copy becomes available.
+- Give the student a configurable reservation period.
+- Keep notification history.
+
+### Fine Management
+
+- Borrowing period: 15 days.
+- Fine: ₹5 per overdue calendar day.
+- Calculate fines on the server.
+- Stop additional fine calculation after return.
+- Librarians verify payments.
+- Students view receipts and payment history.
+- Administrators configure borrowing and fine rules.
+
+---
+
+# 8. MAGICAL ANIMAL NOTIFICATION SYSTEM
+
+All notifications, alerts, and reminders must be represented by magical animals.
+
+Do not use a witch-cat messenger.
+
+Use original illustrations:
+- Magical cat: general announcements.
+- Messenger crow: book availability and pickup.
+- Wise owl: due-date reminders.
+- Fox: house competitions.
+- Rabbit: daily rewards.
+- Baby dragon: achievements.
+- Spirit creature: overdue alerts.
+
+Each notification should include an illustration, message, timestamp, read/unread status, action, and history.
+
+---
+
+# 9. HOUSE COMPETITIONS AND LEADERBOARDS
+
+Implement:
+- Individual student rankings.
+- House rankings.
+- Weekly, monthly, and all-time leaderboards.
+- House points and individual points.
+- Contribution history.
+- Achievements.
+- Competition history.
+
+Example configurable point rules:
+
+| Activity | Points |
+|---|---:|
+| Successful book borrowing | +5 |
+| On-time return | +15 |
+| Completed borrowing cycle | +10 |
+| Verified reading completion | +20 |
+| Five consecutive on-time returns | +25 |
+| Reading challenge participation | +10 |
+
+Prevent duplicate rewards and record all point transactions.
+
+---
+
+# 10. VIRTUAL PET SYSTEM
+
+Every approved student receives one magical monster egg after their first login.
+
+After hatching, the student receives their initial pet.
+
+### Important Pet Ownership Rule
+
+**Every normal user starts with only one pet.**
+
+- Students receive their initial pet through the egg hatching system.
+- Normal users cannot obtain additional pets simply by purchasing them from the store, using ordinary rewards, or repeating hatching activities.
+- Additional pets can be granted only through the special God gifting system.
+- A user may own multiple pets only when additional pets have been gifted by God.
+- Gifted pets must be added to the user's pet inventory.
+- Users can switch between their owned pets whenever they want.
+- Only one pet is active as the current companion at a time.
+- Switching pets must not delete, reset, or overwrite the other pets.
+
+### Pet Storage and Switching
+
+Create a dedicated **My Pets** section.
+
+Display:
+- Active pet.
+- Stored pets.
+- Pet name.
+- Creature illustration.
+- Rarity.
+- Growth stage.
+- Star rating.
+- HP and energy.
+- Power and defence.
+- Abilities.
+- Gift origin, where applicable.
+
+Users can:
+- Select an owned pet as active.
+- Move their current active pet into storage.
+- Switch between stored pets.
+- View individual pet histories.
+- Rename pets.
+- View each pet's evolution and star progress.
+
+All owned pets must be preserved when switching.
+
+### Pet Gifts
+
+When God sends an additional pet:
+1. The recipient receives a special gift message.
+2. The recipient opens the gift.
+3. The pet is added to My Pets.
+4. The recipient can name it, if naming is permitted for that gift.
+5. The recipient can select it as their active pet or keep it stored.
+6. The previously active pet is preserved in storage.
+
+God can gift any pet from the entire pet dictionary, including common, uncommon, rare, epic, legendary, and exclusive creatures.
+
+A gifted pet should retain its assigned rarity, abilities, and gift history.
+
+---
+
+# 11. THREE-STAGE PET EVOLUTION AND STAR RATING
+
+Replace the previous five-stage growth system with exactly three growth stages:
+
+1. Baby
+2. Teen
+3. Adult
+
+Each stage should have a distinct original creature appearance.
+
+### Stage and Star Progression
+
+- Baby: starts with 1 star.
+- Teen: can progress toward 3 stars.
+- Adult: can progress toward 5 stars.
+
+The stars represent the pet's power progression, not just its age.
+
+### Star Rating Rules
+
+- Maximum star rating: 5.
+- Increase stars according to the pet's power level and configured progression thresholds.
+- Display the star rating prominently in the pet profile.
+- Show the next star requirement.
+- Unlock improved abilities or stat bonuses at configured milestones.
+- Make the pet visually more impressive as its star rating increases.
+
+Example progression:
+
+| Growth Stage | Star Progression |
+|---|---|
+| Baby | 1 star |
+| Teen | 2–3 stars |
+| Adult | 4–5 stars |
+
+A pet can reach 5 stars only after meeting the required power threshold.
+
+### Evolution Requirements
+
+- Earn XP through reading, library participation, sparring, and dungeon adventures.
+- Use configurable XP thresholds for Baby-to-Teen and Teen-to-Adult evolution.
+- Display an evolution progress bar.
+- Show the next evolution requirement.
+- Trigger a short evolution animation.
+- Preserve pet name, rarity, ownership, and battle history.
+- Ensure evolution does not erase the pet's identity.
+
+God can override normal progression and gift pets at any configured stage and star rating.
+
+---
+
+# 12. PET HEALTH AND ENERGY
+
+Maximum HP: 100.
+
+| HP | Condition |
+|---|---|
+| 75–100 | Active |
+| 50–74 | Tired |
+| 1–49 | Death Bed |
+| 0 | Zombie |
+
+Energy rules:
+- First two days without a new physical book issuance: no energy loss.
+- Every subsequent two full days without a new issuance: -10 HP.
+- Physical book issuance: +15 HP.
+- Verified reading session: +10 HP.
+- Completed reading log: +10 HP.
+- Normal food: +10 HP.
+- Premium food: +20 HP.
+- Maximum: 100 HP.
+
+Use server-side elapsed-time calculations and prevent duplicate deductions.
+
+Zombie recovery requires:
+1. Antidote.
+2. Physical book issuance.
+3. Verified reading session.
+4. Antidote consumption.
+5. Restoration to 50 HP.
+
+A pet must never permanently die or be deleted because of low HP.
+
+---
+
+# 13. EGG HATCHING
+
+Every newly approved student receives one initial egg.
+
+Alternative hatching methods:
+
+**Reading method**
+- Seven consecutive active days.
+- At least one physical book issuance.
+- At least one verified reading session.
+
+**Tapping method**
+- 20 valid taps per day.
+- Seven consecutive calendar days.
+- 140 valid taps in total.
+
+The two methods are alternatives.
+
+Display daily progress, streaks, and hatching progress. Validate progress on the server.
+
+The normal egg system grants only the initial pet. Do not allow repeat hatching to generate additional pets for ordinary users.
+
+Additional pets must come through God gifts.
+
+---
+
+# 14. CURRENCY AND GEM ECONOMY
+
+Create:
+- Gold coins.
+- Silver coins.
+- Ruby.
+- Sapphire.
+- Emerald.
+- Amethyst.
+- Topaz.
+- Diamond.
+- Obsidian.
+
+Display balances and transaction history.
+
+Gems must have distinct illustrations, rarity, quantities, descriptions, and store uses.
+
+All currency updates must be server-validated.
+
+---
+
+# 15. DAILY LOGIN REWARDS AND POTIONS
+
+Provide one reward claim per calendar day with streak tracking.
+
+Reward possibilities:
+- Gold coins.
+- Silver coins.
+- Seven types of gems.
+- Normal and premium pet food.
+- Antidotes.
+- Healing potions.
+- Energy potions.
+- Growth potions.
+- Power potions.
+- Defence potions.
+- Dungeon potions.
+- Avatar frames.
+- Profile avatars.
+- Creature tokens.
+- Egg fragments.
+- House badges.
+- Mystery chests.
+
+Prevent duplicate claims and make reward probabilities configurable.
+
+---
+
+# 16. MAGICAL STORE AND GEM EXCHANGE
+
+Create store categories:
+- Pet food.
+- Premium pet food.
+- Pet power boosters.
+- Healing potions.
+- Energy potions.
+- Growth potions.
+- Antidotes.
+- Battle potions.
+- Pet accessories.
+- Pet skins.
+- Avatar frames.
+- Creature tokens.
+- Mystery boxes.
+- Special event items.
+
+Students can exchange eligible gems for store items.
+
+Administrators can configure products, prices, exchange rates, and stock.
+
+**Important:** The ordinary store must not let users acquire additional pets. Only God can gift additional pets.
+
+The store may sell pet food, boosters, potions, and other eligible supplies.
+
+---
+
+# 17. PET SPARRING ARENA
+
+Allow students to challenge other students' pets.
+
+Features:
+- Find opponents.
+- Send, accept, and reject invitations.
+- Select an owned pet.
+- Display pet levels, stars, HP, power, defence, and abilities.
+- Turn-based combat.
+- Basic attacks and special abilities.
+- Battle logs and results.
+- Sparring history and rankings.
+
+Use temporary battle HP so sparring does not permanently damage pets.
+
+Apply fair matchmaking, cooldowns, daily limits, and reward restrictions.
+
+Rewards can include silver coins, limited gold coins, pet XP, achievements, and arena points.
+
+Prevent repeated battle farming.
+
+---
+
+# 18. COOPERATIVE DUNGEONS
+
+Allow teams of 2–4 students to explore magical dungeons with their pets.
+
+Dungeon environments:
+- Enchanted Forest.
+- Crystal Caverns.
+- Shadow Castle.
+- Dragon's Lair.
+- Forgotten Library.
+- Ancient Ruins.
+- Frozen Abyss.
+- Mystic Tower.
+
+Include monster levels, difficulty, unique appearances, abilities, HP, attack, defence, and reward tables.
+
+Monster types:
+- Shadow Goblins.
+- Crystal Golems.
+- Forest Trolls.
+- Cursed Spirits.
+- Ice Beasts.
+- Fire Drakes.
+- Dungeon Guardians.
+- Ancient Shadow Dragons.
+
+Use cooperative turn-based battles.
+
+Award configurable rewards based on monster level and difficulty:
+- Gold coins.
+- Silver coins.
+- All seven gems.
+- Pet XP.
+- Potions.
+- Food.
+- Power boosters.
+- Collectibles.
+
+Validate battle completion and reward distribution on the server.
+
+Provide dungeon progression, boss battles, weekly challenges, team achievements, and leaderboards.
+
+---
+
+# 19. PET COLLECTION AND CREATURE DICTIONARY
+
+Maintain a dictionary of at least 1,000 distinct original magical creatures.
+
+Categories:
+- Mythical monsters.
+- Dragons.
+- Magical cats and dogs.
+- Birds.
+- Foxes and rabbits.
+- Forest creatures.
+- Aquatic creatures.
+- Fairies.
+- Ghosts.
+- Friendly undead.
+- Elemental creatures.
+- Hybrid creatures.
+
+Rarity distribution:
+- Common: 50%.
+- Uncommon: 25%.
+- Rare: 15%.
+- Epic: 8%.
+- Legendary: 2%.
+
+Each entry should have unique artwork, name, description, rarity, stats, abilities, and evolution information.
+
+God must have access to the complete creature dictionary and be able to gift any creature, including exclusive and legendary pets.
+
+---
+
+# 20. GOD DASHBOARD — SECRET GIFT MANAGEMENT
+
+Create a separate, private dashboard for the God account.
+
+This dashboard must never appear in normal application navigation or administrator management screens.
+
+### God Dashboard Navigation
+
+Include:
+
+1. Overview
+2. Users
+3. Gift
+4. Pet Dictionary
+5. Treasures
+6. Currency
+7. Gems
+8. Potions
+9. Store Inventory
+10. Monsters
+11. Dungeons
+12. Houses
+13. Rewards
+14. Global Controls
+15. Gift History
+16. Audit Logs
+17. Settings
+
+### Gift Navigation
+
+The **Gift** section is the most important part of this dashboard.
+
+God must be able to search for a recipient using their unique UID.
+
+Gift workflow:
+
+1. Open Gift.
+2. Enter the recipient's UID.
+3. Search and validate the UID.
+4. Display the matching recipient's basic profile for confirmation.
+5. Select the gift category.
+6. Choose the exact gift.
+7. Configure quantity, rarity, stage, star rating, or other applicable attributes.
+8. Add an optional personal message.
+9. Preview the gift.
+10. Send the gift.
+11. Create a message for the recipient.
+12. Record the gift in gift history and audit logs.
+
+### What God Can Gift
+
+God can gift anything available in the application, including:
+
+**Pets**
+- Any creature in the 1,000+ pet dictionary.
+- Common pets.
+- Uncommon pets.
+- Rare pets.
+- Epic pets.
+- Legendary pets.
+- Exclusive creatures.
+- Pets at Baby, Teen, or Adult stage.
+- Pets with any valid star rating.
+- Special or custom-configured pets.
+
+**Currencies**
+- Gold coins.
+- Silver coins.
+- Any of the seven gems.
+- Custom currency bundles.
+
+**Consumables**
+- Normal pet food.
+- Premium pet food.
+- Antidotes.
+- Healing potions.
+- Energy potions.
+- Growth potions.
+- Power potions.
+- Defence potions.
+- Dungeon potions.
+
+**Other Treasures**
+- Creature tokens.
+- Egg fragments.
+- Mystery chests.
+- Avatar cards.
+- Avatar frames.
+- House badges.
+- Rare collectibles.
+- Special event items.
+- Exclusive treasures.
+- Store products and eligible upgrades.
+
+God can also send custom gift bundles containing multiple items.
+
+### Gift Configuration
+
+God should be able to:
+- Select any user by UID.
+- Gift one or multiple items.
+- Set quantities.
+- Gift exclusive or legendary items.
+- Override ordinary store restrictions.
+- Gift additional pets.
+- Set a pet's stage and star rating.
+- Send an optional personal message.
+- Review the gift before sending.
+- View pending and completed gifts.
+- View gift delivery and claim status.
+- Revoke an unclaimed gift where appropriate.
+- View complete gift history.
+
+### Gift Delivery
+
+When a gift is sent:
+- Create a private gift message.
+- Notify the recipient.
+- Show an attractive gift-opening interface.
+- Add the item to the recipient's inventory when claimed, or deliver it automatically if the gift type is configured for automatic delivery.
+- Record the sender as God.
+- Prevent duplicate delivery or duplicate claims.
+- Preserve a permanent transaction record.
+
+### God Global Controls
+
+God can:
+- Modify any user's eligible application data.
+- Change user rewards and balances.
+- Grant or adjust currencies.
+- Grant any pet from the dictionary.
+- Modify pet attributes and progression.
+- Configure store items and treasures.
+- Change monster and dungeon settings.
+- Modify reward pools.
+- Override normal game restrictions.
+- Manage house settings.
+- Publish special application-wide messages.
+- Send gifts to individual users or selected groups.
+
+All God actions must be authenticated, validated, and logged securely.
+
+The God role must remain hidden from normal dashboards and administrative user-management interfaces.
+
+---
+
+# 21. WEEKLY HOUSE GROUP ASSIGNMENTS
+
+Every week, all four houses receive group assignments.
+
+Examples:
+- Research topics.
+- Book comparisons.
+- Book summaries.
+- Quizzes.
+- Reading challenges.
+- Presentations.
+- Magical knowledge challenges.
+
+Administrators create assignments, publish them to houses, review submissions, and award configurable points.
+
+Prevent duplicate submissions and notify students through magical animals.
+
+---
+
+# 22. CALENDAR SYSTEM
+
+Provide monthly, weekly, and daily calendar views.
+
+Display:
+- Book issue and due dates.
+- Return dates.
+- Reservations.
+- Availability reminders.
+- Reading sessions.
+- Weekly assignments.
+- Competitions.
+- Dungeon events.
+- Sparring events.
+- Reward availability.
+- Library events.
+
+---
+
+# 23. ANALYTICS AND REPORTS
+
+### Student Analytics
+- Books borrowed and returned.
+- Active borrowing count out of five.
+- On-time return percentage.
+- Reading activity.
+- Personal points.
+- House contribution.
+- Ranking history.
+- Achievements.
+- Pet health and growth.
+- Star progression.
+- Login streak.
+- Currency earned and spent.
+- Gems collected.
+- Store purchases.
+- Sparring statistics.
+- Dungeon victories.
+- Rewards earned.
+- Messages and gift history.
+
+### House Analytics
+- House points.
+- Membership.
+- Average points per member.
+- Weekly and monthly scores.
+- Top students.
+- Assignment participation.
+- Dungeon participation.
+
+### Librarian Analytics
+- Inventory.
+- Availability.
+- Most borrowed books.
+- Department usage.
+- Overdue books.
+- Fine statistics.
+- Borrowing requests.
+
+### Administrator Analytics
+- Users by normal role.
+- Department statistics.
+- House performance.
+- Reading engagement.
+- Pet engagement.
+- Currency circulation.
+- Gem distribution.
+- Store purchases.
+- Sparring and dungeon statistics.
+- Monster defeat statistics.
+- Inventory and fines.
+- Weekly and monthly reports.
+- PDF and Excel exports.
+
+Do not expose God account information or God-only activity details in ordinary administrator reports.
+
+All charts must use actual application data.
+
+---
+
+# 24. LIBRARIAN AND ADMINISTRATOR MODULES
+
+### Librarian
+- Manage books and physical copies.
+- Manage metadata and categories.
+- Upload book covers.
+- Approve or reject requests.
+- Manage reservations.
+- Issue and return books.
+- Verify fines and payments.
+- Verify registrations.
+- Manage student and staff records.
+- Send messages and announcements.
+- View reports and audit logs.
+
+### Administrator
+- Manage normal users and roles.
+- Manage houses.
+- Configure borrowing limits.
+- Configure fines.
+- Configure rewards and points.
+- Manage pet catalogue and monsters.
+- Configure dungeons.
+- Manage store products and prices.
+- Configure currencies and gem exchanges.
+- Manage assignments.
+- View analytics and reports.
+- Manage notifications and audit logs.
+
+The God role must not be assignable or manageable by ordinary administrators.
+
+---
+
+# 25. SECURITY AND DATA INTEGRITY
+
+Implement:
+- Strong authentication.
+- Server-side role-based access control.
+- Database-level access restrictions.
+- Immutable unique UIDs.
+- Protected God-only permissions.
+- Secure gift transactions.
+- Audit logs for God actions.
+- Transaction-safe borrowing.
+- Five-book active borrowing limit.
+- Atomic currency and gem updates.
+- Duplicate reward prevention.
+- Secure pet progression and evolution.
+- Secure battle and dungeon validation.
+- Safe inventory and gift delivery.
+- Privacy controls for voice recordings.
+- Backup and recovery.
+
+Never trust client-side values for:
+- User roles.
+- UID ownership.
+- Currency balances.
+- Gem balances.
+- Pet XP or HP.
+- Star ratings.
+- Pet evolution.
+- Battle results.
+- Dungeon results.
+- Reward claims.
+- Gift delivery.
+- Fine calculations.
+- Borrowing limits.
+
+God's authority must be enforced on the backend. Hiding the God interface alone is not sufficient.
+
+---
+
+# 26. FINAL USER EXPERIENCE
+
+Build a complete working application, not a static mockup.
+
+Every button, navigation item, message action, store purchase, gift claim, pet interaction, sparring action, dungeon battle, and library workflow must work.
+
+Include:
+- Loading states.
+- Empty states.
+- Error handling.
+- Success confirmations.
+- Responsive design.
+- Light and dark themes.
+- Simple navigation.
+- Subtle animations.
+- Clear and accessible text.
+
+Test all major workflows, including:
+- Registration and approval.
+- House allocation.
+- UID generation and uniqueness.
+- Messaging and announcements.
+- Borrowing and return.
+- Five-book borrowing limit.
+- Three-book milestone rewards.
+- Pet hatching and ownership.
+- Three-stage evolution.
+- Star progression.
+- Pet storage and switching.
+- Daily rewards and currency.
+- Store exchanges.
+- Pet sparring.
+- Cooperative dungeons.
+- God UID-based gifting.
+- Legendary pet gifts.
+- Gift message delivery.
+- God-only authorization.
+- Administrator access restrictions.
+- Audit logs and transaction integrity.
+
+The finished application should feel like a magical academy where students manage their library activities, grow their magical companions, collect treasures, battle together, and receive mysterious gifts from a hidden benefactor.
+
+**BIBLIOTICA — YOUR BOOKS. YOUR HOUSE. YOUR MAGICAL COMPANION.**
